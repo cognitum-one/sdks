@@ -1,7 +1,7 @@
 {
   "schema": "cognitum.sdk.supply-chain-locks.v1",
   "lockfiles": {
-    "sdks/node/package-lock.json": "sha256:94e7089c5c4d93b9a3fe4c394f04e65c731f33554af5e0bb77af4821ffd22abf",
+    "sdks/node/package-lock.json": "sha256:3696101e3f57b7b1ecffab190f6cdf6d484f2c66b5680ede44aec7da784eaa5b",
     "sdks/rust/Cargo.lock": "sha256:f1bf57a848b95b9076bd9d37abac3c53ab17fa63f5e4d698a69e555fb073160c"
   },
   "policy": {
