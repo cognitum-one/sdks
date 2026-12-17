@@ -3,12 +3,6 @@
 Official client SDKs for the **Cognitum agentic platform** — Node, Python and Rust,
 built from one shared contract and released together at a single version.
 
-> This repo used to also hold `sdk-typescript/`, a client for the Cognitum *chip
-> simulator* (`@ruv/cognitum-sdk`). That is gone — removed 2026-04-22, see
-> `docs/adr/0012-sdk-typescript-supersession.md` (Status: Executed). If you find a
-> reference to a chip simulator, `sdk-typescript/`, `@ruv/cognitum-sdk`, RxJS, or
-> `CognitumSDK.create()`, it is stale and should be deleted rather than followed.
-
 ## Packages
 
 All three ship the **same version at the same time**; a release tags one version and

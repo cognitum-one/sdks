@@ -56,9 +56,7 @@ not be copied into the agentic surface:
    `cognitum-rs` crate.
 5. The root README claims 71 typed Seed endpoints, while per-language READMEs
    and the release changelog describe the 12 shipped Phase 1 endpoints.
-6. `CLAUDE.md` still describes the removed `sdk-typescript/` simulator as the
-   primary package.
-7. The Node ADR index states Node 20, while the package manifest and README
+6. The Node ADR index states Node 20, while the package manifest and README
    state Node 18.
 
 These inconsistencies are a release blocker because users select package names,
