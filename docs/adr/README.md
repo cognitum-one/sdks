@@ -19,7 +19,6 @@ docs/adr/                           # this directory — shared / cross-cutting
 ├── 0006-cross-cutting-versioning.md
 ├── 0007-cross-cutting-security-model.md
 ├── 0011-sdk-scope-cloud-vs-seed.md
-├── 0012-sdk-typescript-supersession.md     # Executed — sdk-typescript/ removed
 ├── 0016a-seed-client-configuration-single-and-mesh-decisions.md
 ├── 0016b-seed-client-configuration-signatures-and-lifecycle.md
 ├── 0017-phase-1-5-mesh-implementation-plan.md
@@ -75,8 +74,7 @@ are referenced by each SDK's architecture + implementation ADRs.
    TLS, pairing, lockdown, mTLS, DICE identity.
 9. [`0011-sdk-scope-cloud-vs-seed.md`](0011-sdk-scope-cloud-vs-seed.md) — Cloud
    control plane vs seed-direct client topology.
-10. [`0012-sdk-typescript-supersession.md`](0012-sdk-typescript-supersession.md) —
-    Historical disposition of the removed `sdk-typescript/` chip-simulator SDK.
+10. `0012` — withdrawn. The number is retained so existing ADR references stay stable.
 11. [`0016a-seed-client-configuration-single-and-mesh-decisions.md`](0016a-seed-client-configuration-single-and-mesh-decisions.md) —
     Nine decisions locking the `SeedClient` configuration shape for both
     single-seed and mesh-of-seeds modes. **Trigger for Phase 1 seed-client
@@ -160,7 +158,7 @@ Then jump into the per-SDK folders:
 
 | In scope | Out of scope |
 |----------|-------------|
-| `sdks/node/`, `sdks/python/`, `sdks/rust/` | Chip simulator (ADR-0012 Executed) |
+| `sdks/node/`, `sdks/python/`, `sdks/rust/` | — |
 | Seed HTTP API at `https://169.254.42.1:8443/api/v1/*` | Direct mesh, cog runtime, OTA internals |
 | Cloud control plane at `https://api.cognitum.one/*` | Stripe payments plumbing (sits behind `orders`) |
 | Shared wire, auth, error, retry, versioning | Internal seed subsystems (see seed repo ADRs) |
@@ -208,7 +206,7 @@ shipped/verified.
 | OQ-3 | `/api/v1/delta/stream` and `/api/v1/sensor/stream` return 501. When do SSE streams land? Ship placeholder stream types now? | ADR-0002 | **Open** — SDKs ship typed handles now and surface `NotImplementedError` on 501. Note: live v0.20.0 `/delta/stream` returns a 200 JSON snapshot (seed issue cognitum-one/seed#48), so the 501 path is seed-version-dependent; SDKs must handle both. |
 | OQ-4 | `sdks/node/src/mcp-stdio.ts` + `mcp.ts` — split MCP transports (stdio local, HTTP cloud). Python/Rust only ship HTTP. Parity required? | Node/Python/Rust arch + impl ADRs | **Answered 2026-04-23** — Node ships both (ADR-0015c §9). **Rust**: stdio parity landed 2026-04-23 via `src/mcp/transport.rs` + `src/mcp/stdio.rs` (`Transport` trait, `HttpTransport`, `StdioTransport::builder()`, `McpClient`) with 5 green integration tests in `tests/mcp_stdio.rs` (ADR-0014c §"MCP stdio parity (OQ-4, 2026-04-23)"). **Python**: stdio parity landed 2026-04-23 via `cognitum/mcp/` package (`McpClient`, `StdioTransport`, `HttpTransport`, `Transport` Protocol) with 19 green tests in `tests/mcp/` (ADR-0013c §"MCP stdio parity (OQ-4, 2026-04-23)"). All three SDKs now ship both transports. |
 | OQ-5 | `X-Signature` / `X-Signed` headers allowed by seed CORS (`seed/src/cognitum-agent/src/http.rs:148`) but no SDK signs requests. Signing scheme TBD. | ADR-0003 | **Open** — deferred. SDKs MUST NOT emit these headers until seed enforces them. Unblocks when the seed adds signature verification. |
-| OQ-6 | `sdk-typescript/` package name `@ruv/cognitum-sdk` collided with `@cognitum/sdk`. | ADR-0012 | **Resolved 2026-04-22** — folder removed (ADR-0012 Executed). |
+| OQ-6 | Withdrawn. | — | **Closed** — no longer applicable. |
 | OQ-7 | Error taxonomy: is every variant load-bearing? `ConflictError` / 409 has no seed producer today. | ADR-0004 | **Answered 2026-04-22** — kept as "reserved/future" in ADR-0004 (cloud orders will produce 409); no per-SDK test coverage required until a producer ships. |
 | OQ-8 | 1.0 release criteria — when can SDKs drop the "pre-1.0 MINOR-breaking allowed" clause (ADR-0006)? | ADR-0006 | **Answered 2026-04-22** — criteria list added to ADR-0006 §"1.0 criteria". |
 | OQ-9 | Cross-SDK trust-score protection: Python implements the 3-fail cutoff; do Node/Rust? | ADR-0007 | **Answered 2026-04-22** — ADR-0007 now MUST-requires all three SDKs to implement. Node per ADR-0015b §6; Rust per ADR-0014b §7.5; Python per ADR-0013b §6.1. |

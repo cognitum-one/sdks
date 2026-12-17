@@ -279,8 +279,6 @@ into public types:
   internals (SDKs read the state, they do not drive it).
 - sql.js, AgentDB, HNSW, DiskANN implementation details on either side of
   the wire.
-- Anything related to the legacy `sdk-typescript/` chip simulator (see
-  ADR-0012).
 
 ## References
 

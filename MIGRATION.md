@@ -2,7 +2,6 @@
 
 **Paths included:**
 - \`sdks/\`
-- \`sdk-typescript/\`
 
 **Commits preserved:** 3
 **Migrated:** 2026-04-15
