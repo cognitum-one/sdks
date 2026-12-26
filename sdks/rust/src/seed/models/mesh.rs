@@ -2,8 +2,7 @@
 //!
 //! All four structs use `#[serde(flatten)] extras: Extras` so that fields
 //! the live firmware adds after v0.20.0 deserialize cleanly. Verified
-//! against the live seed (`ad7d7e7b-56e7-4e03-b078-939209858144`, firmware
-//! v0.20.0) on 2026-04-22.
+//! against a live development seed (firmware v0.20.0) on 2026-04-22.
 //!
 //! Live JSON captured via `curl -sk https://169.254.42.1:8443/api/v1/<p>`:
 //!

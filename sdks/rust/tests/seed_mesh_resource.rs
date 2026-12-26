@@ -1,8 +1,7 @@
 //! Phase 2 — mesh observability resource smoke tests (ADR-0016a §D8).
 //!
 //! Each test spins up a wiremock server that returns the exact JSON
-//! captured from a live seed (`ad7d7e7b-56e7-4e03-b078-939209858144`,
-//! v0.20.0, 2026-04-22) and asserts the SDK deserializes it cleanly.
+//! captured from a live seed (v0.20.0, 2026-04-22; device ID replaced) and asserts the SDK deserializes it cleanly.
 
 #![cfg(feature = "seed")]
 
@@ -34,7 +33,7 @@ async fn mesh_status_deserialises_live_shape() {
             "ap_active": true,
             "auto_mesh": false,
             "connected_to_seed": false,
-            "device_id": "ad7d7e7b-56e7-4e03-b078-939209858144",
+            "device_id": "11111111-1111-4111-8111-111111111111",
             "has_mesh_password": false,
             "peer_count": 0,
             "peers": []
@@ -47,7 +46,7 @@ async fn mesh_status_deserialises_live_shape() {
     assert!(got.ap_active);
     assert!(!got.auto_mesh);
     assert!(!got.connected_to_seed);
-    assert_eq!(got.device_id, "ad7d7e7b-56e7-4e03-b078-939209858144");
+    assert_eq!(got.device_id, "11111111-1111-4111-8111-111111111111");
     assert!(!got.has_mesh_password);
     assert_eq!(got.peer_count, 0);
     assert!(got.peers.is_empty());
@@ -84,7 +83,7 @@ async fn mesh_swarm_status_deserialises_live_shape() {
     Mock::given(method("GET"))
         .and(path("/api/v1/swarm/status"))
         .respond_with(ResponseTemplate::new(200).set_body_json(json!({
-            "device_id": "ad7d7e7b-56e7-4e03-b078-939209858144",
+            "device_id": "11111111-1111-4111-8111-111111111111",
             "discovery_active": true,
             "epoch": 20564,
             "peer_count": 0,
@@ -100,7 +99,7 @@ async fn mesh_swarm_status_deserialises_live_shape() {
         .swarm_status()
         .await
         .expect("decoded");
-    assert_eq!(got.device_id, "ad7d7e7b-56e7-4e03-b078-939209858144");
+    assert_eq!(got.device_id, "11111111-1111-4111-8111-111111111111");
     assert!(got.discovery_active);
     assert_eq!(got.epoch, 20564);
     assert_eq!(got.peer_count, 0);

@@ -16,7 +16,7 @@ describe("mesh resource (ADR-0016a §D8)", () => {
       ap_active: true,
       auto_mesh: false,
       connected_to_seed: false,
-      device_id: "ad7d7e7b-56e7-4e03-b078-939209858144",
+      device_id: "11111111-1111-4111-8111-111111111111",
       has_mesh_password: false,
       peer_count: 0,
       peers: [],
@@ -50,7 +50,7 @@ describe("mesh resource (ADR-0016a §D8)", () => {
 
   it("swarmStatus() GETs /api/v1/swarm/status and returns epoch + device_id", async () => {
     const body = {
-      device_id: "ad7d7e7b-56e7-4e03-b078-939209858144",
+      device_id: "11111111-1111-4111-8111-111111111111",
       discovery_active: true,
       epoch: 20564,
       peer_count: 0,

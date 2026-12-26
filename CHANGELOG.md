@@ -183,8 +183,8 @@ Node, Python, and Rust. Closes [PR #25](https://github.com/cognitum-one/sdks/pul
 - **Phase 1 — seed client (all 3 SDKs).** 12 typed endpoints per SDK:
   `status`, `identity`, `pair.{status,create,delete,window}`,
   `witness.chain`, `custody.epoch`, `store.{status,query,ingest}`,
-  `ota.{config,checkNow}`. Live-verified against the real seed
-  (`ad7d7e7b-56e7-4e03-b078-939209858144`): Node 7/9, Python 9/9, Rust 9/9.
+  `ota.{config,checkNow}`. Live-verified against a real
+  development seed: Node 7/9, Python 9/9, Rust 9/9.
 - **Phase 1.5 — mesh routing (all 3 SDKs).** `PeerSet`, `TokenBook`,
   `SeedSession`, opt-in background health probe, closest-first selection
   with session-sticky reads, failover state machine that cycles peers on

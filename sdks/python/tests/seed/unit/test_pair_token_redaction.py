@@ -46,13 +46,13 @@ def test_extra_fields_captured_without_token_in_repr() -> None:
             "paired": True,
             "token": SENTINEL,
             "client_name": "c",
-            "device_id": "ad7d7e7b-56e7-4e03-b078-939209858144",
+            "device_id": "11111111-1111-4111-8111-111111111111",
         }
     )
     assert SENTINEL not in repr(resp)
     assert SENTINEL not in str(resp)
     # Non-secret extras remain observable.
-    assert resp.extra["device_id"].startswith("ad7d7e7b")
+    assert resp.extra["device_id"].startswith("11111111")
 
 
 def test_token_value_still_accessible_via_as_str() -> None:

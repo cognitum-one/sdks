@@ -27,7 +27,7 @@ FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "seed"
 def test_status_from_fixture_keeps_extra() -> None:
     data = json.loads((FIXTURES / "status_ok.json").read_text())
     st = Status.from_wire(data)
-    assert st.device_id.startswith("ad7d")
+    assert st.device_id.startswith("1111")
     assert st.dimension == 384
     assert st.paired is True
     # Unknown fields preserved.

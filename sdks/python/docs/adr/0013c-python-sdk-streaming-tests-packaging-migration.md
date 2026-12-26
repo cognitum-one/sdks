@@ -223,7 +223,7 @@ def test_rate_limit_honours_retry_after_us() -> None:
     with SeedClient(host="169.254.42.1", dangerously_insecure=True,
                     max_retries=1) as s:
         status = s.get_status()
-    assert status.device_id == "24db5659-b9bd-42e3-b4c5-f4fec6e721c5"
+    assert status.device_id == "22222222-2222-4222-8222-222222222222"
 ```
 
 ### 9.4 Golden fixture
@@ -231,7 +231,7 @@ def test_rate_limit_honours_retry_after_us() -> None:
 ```json
 // tests/fixtures/seed/status_ok.json
 {
-  "device_id": "24db5659-b9bd-42e3-b4c5-f4fec6e721c5",
+  "device_id": "22222222-2222-4222-8222-222222222222",
   "uptime_secs": 3845,
   "epoch": 21298,
   "total_vectors": 21298,

@@ -595,7 +595,7 @@ that Phase 1.5 explicitly deferred.
 - `src/seed/models/mesh.rs` — `MeshStatus`, `MeshPeers`, `SwarmStatus`,
   `ClusterHealth` structs. Every struct carries `#[serde(flatten)] extras:
   Extras` so v0.21+ fields deserialize without a SemVer bump. Shapes
-  verified against the live seed `ad7d7e7b-56e7-4e03-b078-939209858144`
+  verified against a live development seed
   on firmware v0.20.0 (2026-04-22 probe):
   - `/api/v1/network/mesh/status` → 200 with `{ap_active, auto_mesh,
     connected_to_seed, device_id, has_mesh_password, peer_count, peers[]}`

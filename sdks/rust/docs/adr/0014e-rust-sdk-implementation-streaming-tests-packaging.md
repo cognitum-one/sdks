@@ -213,7 +213,7 @@ Files placed at `tests/fixtures/seed/` and loaded with `include_str!`.
 
 ```json
 {
-  "device_id": "24db5659-b9bd-42e3-b4c5-f4fec6e721c5",
+  "device_id": "22222222-2222-4222-8222-222222222222",
   "uptime_secs": 3845,
   "epoch": 21298,
   "total_vectors": 21298,
