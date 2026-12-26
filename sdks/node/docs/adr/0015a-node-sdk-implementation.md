@@ -59,8 +59,8 @@ What landed:
 | SeedClient | `src/seed/client.ts` + `src/seed/index.ts` | Integration test exercises 7 endpoints against live seed via `localhost:18443` SSH tunnel |
 | Build | `tsup.config.ts`, `package.json` `exports[./seed]` | `dist/seed/index.{js,cjs,d.ts}` emitted; `npm run build` succeeds |
 
-Phase 1 endpoints — integration-verified against seed v0.20.0 on the
-Pi Zero 2 W (`ad7d7e7b-56e7-4e03-b078-939209858144`):
+Phase 1 endpoints — integration-verified against seed v0.20.0 on a
+Pi Zero 2 W development seed:
 
 - `GET /api/v1/status` → `client.status()`
 - `GET /api/v1/identity` → `client.identity()`

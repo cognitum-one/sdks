@@ -77,7 +77,7 @@ describe("MdnsDiscovery (ADR-0016a §D6 Phase 1.5)", () => {
             name: "cognitum-61bc._cognitum._tcp.local",
             type: "TXT",
             data: txtBuf([
-              "id=ad7d7e7b-56e7-4e03-b078-939209858144",
+              "id=11111111-1111-4111-8111-111111111111",
               "port=8443",
               "epoch=12",
               "vectors=42",
@@ -93,7 +93,7 @@ describe("MdnsDiscovery (ADR-0016a §D6 Phase 1.5)", () => {
 
     expect(peers).toHaveLength(1);
     expect(peers[0].url).toBe("https://cognitum-61bc.local:8443");
-    expect(peers[0].deviceId).toBe("ad7d7e7b-56e7-4e03-b078-939209858144");
+    expect(peers[0].deviceId).toBe("11111111-1111-4111-8111-111111111111");
 
     await mdns.close();
   });

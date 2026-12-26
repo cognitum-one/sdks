@@ -40,7 +40,7 @@ def test_mesh_status_parses_live_shape() -> None:
                 "ap_active": True,
                 "auto_mesh": False,
                 "connected_to_seed": False,
-                "device_id": "ad7d7e7b-56e7-4e03-b078-939209858144",
+                "device_id": "11111111-1111-4111-8111-111111111111",
                 "has_mesh_password": False,
                 "peer_count": 0,
                 "peers": [],
@@ -98,7 +98,7 @@ def test_swarm_status_parses_live_shape() -> None:
         return_value=httpx.Response(
             200,
             json={
-                "device_id": "ad7d7e7b",
+                "device_id": "11111111",
                 "discovery_active": True,
                 "epoch": 20564,
                 "peer_count": 0,

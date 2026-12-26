@@ -101,9 +101,9 @@ work). Tracked separately; identical to the Phase 1.5 note below.
 
 | Endpoint | Sample body |
 |----------|-------------|
-| `GET /api/v1/network/mesh/status` | `{"ap_active":true,"auto_mesh":false,"connected_to_seed":false,"device_id":"ad7d7e7b-56e7-4e03-b078-939209858144","has_mesh_password":false,"peer_count":0,"peers":[]}` |
+| `GET /api/v1/network/mesh/status` | `{"ap_active":true,"auto_mesh":false,"connected_to_seed":false,"device_id":"11111111-1111-4111-8111-111111111111","has_mesh_password":false,"peer_count":0,"peers":[]}` |
 | `GET /api/v1/peers` | `{"count":0,"discovery_active":true,"peers":[]}` |
-| `GET /api/v1/swarm/status` | `{"device_id":"ad7d7e7b-56e7-4e03-b078-939209858144","discovery_active":true,"epoch":20564,"peer_count":0,"total_vectors":8460,"uptime_secs":23000}` |
+| `GET /api/v1/swarm/status` | `{"device_id":"11111111-1111-4111-8111-111111111111","discovery_active":true,"epoch":20564,"peer_count":0,"total_vectors":8460,"uptime_secs":23000}` |
 | `GET /api/v1/cluster/health` | `{"auto_sync_interval_secs":60,"cluster_enabled":true,"discovery_active":true,"last_sync_attempt":1776906537,"peer_count":0,"peers":[]}` |
 
 Every field is modelled as optional on the `Record<string, unknown>`
